@@ -51,8 +51,8 @@ function ease(iVal, oVal, eVal){
 function println(msg){
 	print(msg);
 }
-
-
+let mouseDown = false
+let verts = [{x, y}]
 function setup() {
 	createCanvas(windowWidth, windowHeight)
 }
@@ -65,8 +65,32 @@ function draw() {
 	for(let i = 0; i < 10; i++){
 		circle(random(width), random(height), random(.1, 10))
 	}
-	
+	beginShape()
+	if(mouseDown == true){
+		for(let i = 0; i < 5; i++){
+			x = random(-200, 200)
+			y = random(-200, 200)
+			vertex(mouseX + x, mouseY + y)
+			strokeWeight(5)
+			circle(mouseX + x, mouseY + y, 10)
+			
+		}
+	}
+	strokeWeight(1)
+	endShape()
+	mouseDown = false
 }
+
+function mousePressed(){
+	if(mouseUp == true){
+	mouseDown = true
+	mouseUp = false
+	}
+}
+function mouseReleased(){
+	mouseUp = true
+}
+
 </script>
 
 </body>
